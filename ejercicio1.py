@@ -25,7 +25,7 @@ def mostrar_estudiantes(lista):
         return
     print("*"*30)
     for estudiante in lista:
-        print("NOMBRE:", estudiante["estudiante"])
+        print("NOMBRE:", estudiante["nombre"])
         print("EDAD:", estudiante["edad"])
         print("NOTA:", estudiante["nota"])
         print("ESTADO:", estudiante["estado"])
@@ -51,7 +51,7 @@ def agregar_estudiante(lista):
             break
         print(mensaje)
     estudiantes = {
-        "estudiante": estudiante,
+        "nombre": nombre,
         "edad": int(edad),
         "nota": float(nota),
         "estado": False 
@@ -81,6 +81,12 @@ def validar_nota(valor):
         return False,"Error: la nota debe ser un valor entre 1.0 a 7.0"
     except ValueError:
         return False,"Error: la nota debe ser un valor decimal entre 1.0 a 7.0"
+    
+def buscar_estudiante(valor,lista):
+    for poscicion,alumno in enumerate(lista):
+        if alumno["nombre"]==valor:
+            return poscicion
+    return -1
         
 
 
@@ -93,7 +99,12 @@ while True:
     if opcion == 1:
         agregar_estudiante(estudiante)
     elif opcion == 2:
-        pass
+        buscar_alumno = input("Ingrese el nombre del estudiante que desea buscar: ")
+        posicion = buscar_estudiante(buscar_alumno,estudiante)
+        if posicion == -1:
+            print("Error: no se ha encontrado el alumno")
+        else:
+            print(f"Se ha encontrado éxitosamente el alumno y se encuentra en la posicion {posicion}")
     elif opcion == 3:
         pass
     elif opcion == 4:
