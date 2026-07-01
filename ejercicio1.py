@@ -1,4 +1,5 @@
 
+
 def mostrar_menu():
     print("""========== MENÚ PRINCIPAL ==========
 1. Agregar estudiante
@@ -8,7 +9,7 @@ def mostrar_menu():
 5. Mostrar estudiantes
 6. Salir
 =====================================""")
-    
+   
 def leer_opcion():
     while True:
         try:
@@ -54,7 +55,7 @@ def agregar_estudiante(lista):
         "nombre": nombre,
         "edad": int(edad),
         "nota": float(nota),
-        "estado": False 
+        "estado": False
     }
     lista.append(estudiantes)
     print("Alumno registrado éxitosamente")
@@ -89,14 +90,26 @@ def buscar_estudiante(valor,lista):
     return -1
 
 def eliminar_estudiante(valor,lista):
-    posicion = buscar_alumno(valor,lista)
+    posicion = buscar_estudiante(valor,lista)
     if posicion == -1:
         print(f"El estudiante {eliminar} no se encuentra registrado.")
+        return
     else:
         lista.pop(posicion)
         print("Estudiante eliminado del sistema")
-        
 
+
+def actualizar_datos(lista):
+    if not lista:
+        print("Error: no hay estudiantes registrados")
+        return
+    for dato in lista:
+        if dato["nota"]>=4.0:
+            dato["estado"] = True
+        else:
+            dato["estado"] = False
+    print("Datos actualizados correctamente")    
+    
 
 estudiante = []
 
@@ -117,7 +130,7 @@ while True:
         eliminar = input("Ingrese el nombre del estudiante que desea eliminar: ")
         eliminar_estudiante(eliminar,estudiante)
     elif opcion == 4:
-        pass
+        actualizar_datos(estudiante)
     elif opcion == 5:
         mostrar_estudiantes(estudiante)
     else:
