@@ -44,7 +44,20 @@ def agregar_estudiante(lista):
         if validacion:
             break
         print(mensaje)
-    nota = input("Ingrese su nota: ")
+    while True:
+        nota = input("Ingrese su nota: ")
+        validacion,mensaje = validar_nota(nota)
+        if validacion:
+            break
+        print(mensaje)
+    estudiantes = {
+        "estudiante": estudiante,
+        "edad": int(edad),
+        "nota": float(nota),
+        "estado": False 
+    }
+    lista.append(estudiantes)
+    print("Alumno registrado éxitosamente")
 
 def validar_nombre(valor):
     if not valor:
@@ -80,7 +93,7 @@ while True:
     opcion = leer_opcion()
 
     if opcion == 1:
-        pass
+        agregar_estudiante(estudiante)
     elif opcion == 2:
         pass
     elif opcion == 3:
