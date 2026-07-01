@@ -105,9 +105,9 @@ def actualizar_datos(lista):
         return
     for dato in lista:
         if dato["nota"]>=4.0:
-            dato["estado"] = True
+            dato["estado"] == True
         else:
-            dato["estado"] = False
+           dato["estado"] == False
     print("Datos actualizados correctamente")    
     
 
