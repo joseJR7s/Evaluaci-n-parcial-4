@@ -31,6 +31,46 @@ def mostrar_estudiantes(lista):
         print("ESTADO:", estudiante["estado"])
         print("*"*30)
 
+def agregar_estudiante(lista):
+    while True:
+        nombre = input("Ingrese su nombre: ")
+        validacion,mensaje = validar_nombre(nombre)
+        if validacion:
+            break
+        print(mensaje)
+    while True:
+        edad = input("Ingrese su edad: ")
+        validacion,mensaje = validar_edad(edad)
+        if validacion:
+            break
+        print(mensaje)
+    nota = input("Ingrese su nota: ")
+
+def validar_nombre(valor):
+    if not valor:
+        return False,"Error: el nombre no puede estar vacio"
+    elif " " in valor:
+        return False,"Error: el nombre no puede contener espacios"
+    return True,""
+
+def validar_edad(valor):
+    try:
+        edad = int(valor)
+        if edad > 0:
+            return True,""
+        return False,"Error: la edad debe ser un valor mayor a 0"
+    except ValueError:
+        return False,"Error: la edad debe ser un valor númerico mayor a 0"
+
+def validar_nota(valor):
+    try:
+        nota = float(valor)
+        if 1.0 <= nota <= 7.0:
+            return True,""
+        return False,"Error: la nota debe ser un valor entre 1.0 a 7.0"
+    except ValueError:
+        return False,"Error: la nota debe ser un valor decimal entre 1.0 a 7.0"
+        
 
 
 estudiante = []
