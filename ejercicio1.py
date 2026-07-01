@@ -87,6 +87,14 @@ def buscar_estudiante(valor,lista):
         if alumno["nombre"]==valor:
             return poscicion
     return -1
+
+def eliminar_estudiante(valor,lista):
+    posicion = buscar_alumno(valor,lista)
+    if posicion == -1:
+        print(f"El estudiante {eliminar} no se encuentra registrado.")
+    else:
+        lista.pop(posicion)
+        print("Estudiante eliminado del sistema")
         
 
 
@@ -106,7 +114,8 @@ while True:
         else:
             print(f"Se ha encontrado éxitosamente el alumno y se encuentra en la posicion {posicion}")
     elif opcion == 3:
-        pass
+        eliminar = input("Ingrese el nombre del estudiante que desea eliminar: ")
+        eliminar_estudiante(eliminar,estudiante)
     elif opcion == 4:
         pass
     elif opcion == 5:
