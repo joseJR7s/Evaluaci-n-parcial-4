@@ -60,10 +60,8 @@ def agregar_estudiante(lista):
     print("Alumno registrado éxitosamente")
 
 def validar_nombre(valor):
-    if not valor:
+    if not (valor.strip()):
         return False,"Error: el nombre no puede estar vacio"
-    elif " " in valor:
-        return False,"Error: el nombre no puede contener espacios"
     return True,""
 
 def validar_edad(valor):
